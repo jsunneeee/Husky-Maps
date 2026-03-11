@@ -3,6 +3,8 @@ stages:
   - Autocomplete
   - Priority Queues
   - Shortest Paths
+  - Tagged Location Search
+
 
 workflow:
   auto_cancel:
@@ -121,4 +123,24 @@ DynamicProgrammingSeamFinderTests:
         - src/main/java/graphs/**/*.java
         - src/main/java/seamfinding/**/*.java
   script: ./gradlew --warning-mode=all test --tests "seamfinding.DynamicProgrammingSeamFinderTests"
+  when: always
+
+SimpleTaggedLocationSearchTests:
+  stage: Tagged Location Search
+  rules:
+    - changes:
+        - src/main/java/SimpleTaggedLocationSearch.java
+        - src/test/java/SimpleTaggedLocationSearchTest.java
+        - .gitlab-ci.yml
+  script: ./gradlew --warning-mode=all test --tests "SimpleTaggedLocationSearchTest"
+  when: always
+
+HashMapTaggedLocationSearchTests:
+  stage: Tagged Location Search
+  rules:
+    - changes:
+        - src/main/java/HashMapTaggedLocationSearch.java
+        - src/test/java/HashMapTaggedLocationSearchTest.java
+        - .gitlab-ci.yml
+  script: ./gradlew --warning-mode=all test --tests "HashMapTaggedLocationSearchTest"
   when: always
